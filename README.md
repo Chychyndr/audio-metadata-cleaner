@@ -6,11 +6,13 @@ The script removes embedded tags such as title, artist, album, contributing arti
 
 The file name and audio quality stay unchanged.
 
-## Supported formats
+## Recognized file extensions
 
 ```text
 .mp3, .flac, .m4a, .mp4, .aac, .ogg, .opus, .wav, .aiff, .aif, .wma
 ```
+
+Metadata removal depends on the tags exposed by Mutagen. Raw AAC streams and other files without recognized tags are skipped. The script does not remove every possible container-level metadata field.
 
 ## Requirements
 

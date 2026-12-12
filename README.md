@@ -37,7 +37,7 @@ Clone the repository:
 
 ```powershell
 git clone https://github.com/Chychyndr/audiometadatacleaner.git
-cd audio-metadata-cleaner
+cd audiometadatacleaner
 ```
 
 Run a safe check first:
@@ -90,6 +90,10 @@ uv run --with mutagen python clean_audio_metadata.py "D:\Audio\track.mp3" --back
 
 ## Notes
 
-After cleaning metadata, refresh the folder in Windows Explorer with `F5`.
+After cleaning metadata, refresh the folder in File Explorer with `F5`.
 
 Windows may still show old metadata for a short time because of cache.
+
+## License
+
+[MIT](LICENSE)

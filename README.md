@@ -6,11 +6,13 @@ The script removes embedded tags such as title, artist, album, contributing arti
 
 The file name and audio quality stay unchanged.
 
-## Supported formats
+## Recognized file extensions
 
 ```text
 .mp3, .flac, .m4a, .mp4, .aac, .ogg, .opus, .wav, .aiff, .aif, .wma
 ```
+
+Metadata removal depends on the tags exposed by Mutagen. Raw AAC streams and other files without recognized tags are skipped. The script does not remove every possible container-level metadata field.
 
 ## Requirements
 
@@ -37,7 +39,7 @@ Clone the repository:
 
 ```powershell
 git clone https://github.com/Chychyndr/audiometadatacleaner.git
-cd audio-metadata-cleaner
+cd audiometadatacleaner
 ```
 
 Run a safe check first:
@@ -90,6 +92,10 @@ uv run --with mutagen python clean_audio_metadata.py "D:\Audio\track.mp3" --back
 
 ## Notes
 
-After cleaning metadata, refresh the folder in Windows Explorer with `F5`.
+After cleaning metadata, refresh the folder in File Explorer with `F5`.
 
 Windows may still show old metadata for a short time because of cache.
+
+## License
+
+[MIT](LICENSE)

@@ -53,25 +53,25 @@ def clean_metadata(file: Path, root: Path, backup_dir: Path | None, dry_run: boo
         audio = MutagenFile(str(file))
 
         if audio is None:
-            return "SKIP", "формат не распознан"
+            return "SKIP", "unrecognized format"
 
         tags_count = get_tags_count(audio)
 
         if tags_count == 0:
-            return "SKIP", "метаданных нет"
+            return "SKIP", "no metadata found"
 
         if dry_run:
-            return "DRY", f"найдено тегов: {tags_count}"
+            return "DRY", f"tags found: {tags_count}"
 
         if backup_dir is not None:
             backup_file(file, root, backup_dir)
 
         audio.delete()
 
-        return "OK", "метаданные удалены"
+        return "OK", "metadata removed"
 
     except PermissionError:
-        return "ERR", "файл занят другой программой"
+        return "ERR", "file is in use by another application"
 
     except Exception as error:
         return "ERR", str(error)
@@ -79,30 +79,30 @@ def clean_metadata(file: Path, root: Path, backup_dir: Path | None, dry_run: boo
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Удаляет метаданные из аудиофайлов: Title, Artist, Album, Cover и т.д."
+        description="Remove metadata from audio files, including title, artist, album and cover art."
     )
 
     parser.add_argument(
         "path",
-        help="Путь к папке или аудиофайлу"
+        help="Path to a folder or audio file"
     )
 
     parser.add_argument(
         "-r", "--recursive",
         action="store_true",
-        help="Обрабатывать вложенные папки"
+        help="Process subfolders"
     )
 
     parser.add_argument(
         "--backup",
         action="store_true",
-        help="Сделать копию файлов перед очисткой"
+        help="Back up files before cleaning"
     )
 
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Только показать, какие файлы будут обработаны"
+        help="Show which files would be processed without modifying them"
     )
 
     args = parser.parse_args()
@@ -110,7 +110,7 @@ def main():
     target = Path(args.path).expanduser().resolve()
 
     if not target.exists():
-        print(f"[ERR] Путь не найден: {target}")
+        print(f"[ERR] Path not found: {target}")
         return
 
     root = target if target.is_dir() else target.parent
@@ -119,15 +119,15 @@ def main():
     if args.backup and not args.dry_run:
         backup_dir = root.parent / f"{root.name}_metadata_backup"
         backup_dir.mkdir(parents=True, exist_ok=True)
-        print(f"[INFO] Копии будут сохранены в: {backup_dir}")
+        print(f"[INFO] Backups will be saved to: {backup_dir}")
 
     files = list(find_audio_files(target, args.recursive))
 
     if not files:
-        print("[INFO] Аудиофайлы не найдены.")
+        print("[INFO] No audio files found.")
         return
 
-    print(f"[INFO] Найдено аудиофайлов: {len(files)}")
+    print(f"[INFO] Audio files found: {len(files)}")
     print()
 
     stats = {
@@ -144,7 +144,7 @@ def main():
         print(f"[{status}] {file.name} — {message}")
 
     print()
-    print("Готово.")
+    print("Done.")
     print(f"OK:   {stats['OK']}")
     print(f"SKIP: {stats['SKIP']}")
     print(f"DRY:  {stats['DRY']}")
